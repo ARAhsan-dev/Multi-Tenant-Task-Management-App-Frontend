@@ -30,11 +30,11 @@ const TaskRow = memo(function TaskRow({
     >
       {/* ── Checkbox ── */}
       <div
+        className="w-4 shrink-0"
         onClick={(e) => {
           e.stopPropagation()
           onToggleSelect?.(task.id)
         }}
-        className="shrink-0"
       >
         <div className={`
           w-4 h-4 rounded border-2 flex items-center
@@ -49,21 +49,20 @@ const TaskRow = memo(function TaskRow({
                  viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" strokeWidth={3}>
               <path d="M20 6L9 17l-5-5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"/>
+                    strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           )}
         </div>
       </div>
 
       {/* ── Priority dot ── */}
-      <div className="flex items-center justify-center w-4 shrink-0">
+      <div className="w-4 shrink-0 flex items-center justify-center">
         <span
           className="w-2 h-2 rounded-full shrink-0"
           style={{
             backgroundColor:
-              task.priority === 'high'   ? '#EF4444' :
-              task.priority === 'medium' ? '#F59E0B' : '#10B981'
+              task.priority === 'high'   ? '#A63D2F' :
+              task.priority === 'medium' ? '#C9933A' : '#5C8A4A'
           }}
         />
       </div>
@@ -84,24 +83,24 @@ const TaskRow = memo(function TaskRow({
       </div>
 
       {/* ── Status ── */}
-      <div className="hidden sm:block shrink-0">
+      <div className="hidden sm:block w-28 shrink-0">
         <StatusBadge status={task.status} size="sm" />
       </div>
 
       {/* ── Priority ── */}
-      <div className="hidden md:block shrink-0">
+      <div className="hidden md:block w-24 shrink-0">
         <PriorityBadge priority={task.priority} size="sm" />
       </div>
 
       {/* ── Due date ── */}
-      <div className="hidden lg:block shrink-0 w-20 text-right">
+      <div className="hidden lg:block w-20 shrink-0 text-right">
         <span className={`text-xs font-medium ${dueDateColor}`}>
           {formatDateShort(task.due_date)}
         </span>
       </div>
 
       {/* ── Assignee ── */}
-      <div className="shrink-0">
+      <div className="w-8 shrink-0 flex justify-center">
         {task.assignee && (
           <Avatar
             username={task.assignee.username}
@@ -112,10 +111,8 @@ const TaskRow = memo(function TaskRow({
       </div>
 
       {/* ── Actions ── */}
-      <div className="
-        opacity-0 group-hover:opacity-100
-        transition-opacity shrink-0
-      ">
+      <div className="w-8 shrink-0 opacity-0 group-hover:opacity-100
+                      transition-opacity">
         <QuickActions task={task} onEdit={() => onEdit(task)} />
       </div>
     </div>

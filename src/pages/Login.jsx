@@ -7,8 +7,8 @@ import Button from '@/components/ui/Button'
 
 export default function Login() {
   const { login, isAuthenticated, loading } = useAuth()
-  const navigate                            = useNavigate()
-  const [form,   setForm]   = useState({ username: '', password: '' })
+  const navigate = useNavigate()
+  const [form, setForm] = useState({ username: '', password: '' })
   const [errors, setErrors] = useState({})
   const [apiErr, setApiErr] = useState('')
 
@@ -62,16 +62,9 @@ export default function Login() {
 
         {/* ── Logo ── */}
         <div className="flex items-center justify-center gap-3 mb-10">
-          <div className="w-10 h-10 rounded-2xl bg-primary/15
-                          flex items-center justify-center
-                          shadow-glow border border-primary/20">
-            <svg className="w-5 h-5 text-primary" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor" strokeWidth={2}>
-              <path d="M9 11l3 3L22 4"/>
-              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5
-                       a2 2 0 012-2h11" strokeLinecap="round"/>
-            </svg>
-          </div>
+
+          <img src="/logo.svg" alt="TaskFlow Logo" className="w-20 h-20" />
+
           <div>
             <h1 className="text-xl font-bold text-gradient-primary">
               TaskFlow
@@ -104,7 +97,7 @@ export default function Login() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4"
-                onKeyDown={handleKeyDown}>
+            onKeyDown={handleKeyDown}>
             <Input
               label="Username"
               name="username"
@@ -118,10 +111,10 @@ export default function Login() {
               autoFocus
               icon={
                 <svg className="w-4 h-4" viewBox="0 0 24 24"
-                     fill="none" stroke="currentColor" strokeWidth={2}>
+                  fill="none" stroke="currentColor" strokeWidth={2}>
                   <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0
                            00-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
+                  <circle cx="12" cy="7" r="4" />
                 </svg>
               }
             />
@@ -138,10 +131,10 @@ export default function Login() {
               autoComplete="current-password"
               icon={
                 <svg className="w-4 h-4" viewBox="0 0 24 24"
-                     fill="none" stroke="currentColor" strokeWidth={2}>
+                  fill="none" stroke="currentColor" strokeWidth={2}>
                   <rect x="3" y="11" width="18" height="11"
-                        rx="2" ry="2"/>
-                  <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0110 0v4" />
                 </svg>
               }
             />
