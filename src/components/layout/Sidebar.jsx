@@ -2,31 +2,32 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import Avatar from '@/components/ui/Avatar'
 import Tooltip from '@/components/ui/Tooltip'
+import { truncateUsername } from '../../utils/strings'
 
 const NAV_ITEMS = [
   {
-    to:    '/dashboard',
+    to: '/dashboard',
     label: 'Dashboard',
-    icon:  (
+    icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" strokeWidth={1.5}>
-        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        stroke="currentColor" strokeWidth={1.5}>
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
       </svg>
     ),
   },
   {
-    to:    '/trash',
+    to: '/trash',
     label: 'Trash',
-    icon:  (
+    icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" strokeWidth={1.5}>
-        <polyline points="3,6 5,6 21,6"/>
-        <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
-        <path d="M10 11v6M14 11v6"/>
-        <path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
+        stroke="currentColor" strokeWidth={1.5}>
+        <polyline points="3,6 5,6 21,6" />
+        <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" />
+        <path d="M10 11v6M14 11v6" />
+        <path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2" />
       </svg>
     ),
   },
@@ -34,7 +35,7 @@ const NAV_ITEMS = [
 
 export default function Sidebar({ collapsed = false }) {
   const { user, tenant, logout } = useAuth()
-  const navigate                 = useNavigate()
+  const navigate = useNavigate()
 
   const handleLogout = () => {
     logout()
@@ -56,8 +57,8 @@ export default function Sidebar({ collapsed = false }) {
         border-b border-border-subtle shrink-0
         ${collapsed ? 'justify-center px-0' : ''}
       `}>
-           <img src="/logo.svg" alt="TaskFlow Logo" className="w-10 h-10" />
-  
+        <img src="/logo.svg" alt="TaskFlow Logo" className="w-10 h-10" />
+
         {!collapsed && (
           <div className="min-w-0">
             <p className="text-sm font-bold text-text-primary
@@ -115,8 +116,9 @@ export default function Sidebar({ collapsed = false }) {
             <Avatar username={user?.username} size="sm" />
             {!collapsed && (
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-text-primary truncate">
-                  {user?.username}
+                <p className="text-xs font-display font-semibold
+              text-text-primary truncate tracking-wide">
+                  {truncateUsername(user?.username)}
                 </p>
                 <p className="text-xs text-text-muted truncate">
                   {user?.email}
@@ -133,10 +135,10 @@ export default function Sidebar({ collapsed = false }) {
                 title="Logout"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24"
-                     fill="none" stroke="currentColor" strokeWidth={2}>
-                  <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
-                  <polyline points="16,17 21,12 16,7"/>
-                  <line x1="21" y1="12" x2="9" y2="12"/>
+                  fill="none" stroke="currentColor" strokeWidth={2}>
+                  <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                  <polyline points="16,17 21,12 16,7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
                 </svg>
               </button>
             )}
@@ -153,10 +155,10 @@ export default function Sidebar({ collapsed = false }) {
                          transition-colors"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24"
-                   fill="none" stroke="currentColor" strokeWidth={2}>
-                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
-                <polyline points="16,17 21,12 16,7"/>
-                <line x1="21" y1="12" x2="9" y2="12"/>
+                fill="none" stroke="currentColor" strokeWidth={2}>
+                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                <polyline points="16,17 21,12 16,7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
               </svg>
             </button>
           </Tooltip>

@@ -1,4 +1,4 @@
-import { getInitials, getAvatarColor } from '@/utils/strings'
+import { getInitials, getAvatarColor, truncateUsername } from '@/utils/strings'
 
 export default function Avatar({
   username,
@@ -19,7 +19,7 @@ export default function Avatar({
 
   return (
     <div
-      title={showTooltip ? username : undefined}
+      title={showTooltip ? truncateUsername(username) : undefined}
       className={`
         relative inline-flex items-center justify-center
         rounded-full font-semibold shrink-0 select-none

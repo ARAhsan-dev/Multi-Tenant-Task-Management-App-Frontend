@@ -15,6 +15,12 @@ export function highlightMatch(text, query) {
   }))
 }
 
+export function truncateUsername(username, max = 15) {
+  if (!username) return ''
+  if (username.length <= max) return username
+  return username.slice(0, max) + '…'
+}
+
 /**
  * Get initials from a username
  * e.g. "john_doe" → "JD", "alice" → "AL"

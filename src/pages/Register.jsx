@@ -9,18 +9,18 @@ export default function Register() {
   const { register, createTenant, isAuthenticated, loading } = useAuth()
   const navigate = useNavigate()
 
-  const [step,   setStep]   = useState(1) // 1 = org, 2 = account
-  const [mode,   setMode]   = useState('new') // 'new' | 'join'
-  const [form,   setForm]   = useState({
+  const [step, setStep] = useState(1) // 1 = org, 2 = account
+  const [mode, setMode] = useState('new') // 'new' | 'join'
+  const [form, setForm] = useState({
     organizationName: '',
-    tenantId:         '',
-    username:         '',
-    email:            '',
-    password:         '',
-    confirmPassword:  '',
+    tenantId: '',
+    username: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
   })
-  const [errors,     setErrors]     = useState({})
-  const [apiErr,     setApiErr]     = useState('')
+  const [errors, setErrors] = useState({})
+  const [apiErr, setApiErr] = useState('')
   const [stepLoading, setStepLoading] = useState(false)
 
   useEffect(() => {
@@ -57,18 +57,18 @@ export default function Register() {
   // ── Step 2 — Account ─────────────────────────────────
   const handleStep2 = async () => {
     const { valid, errors: errs } = validateRegister({
-      username:        form.username,
-      email:           form.email,
-      password:        form.password,
+      username: form.username,
+      email: form.email,
+      password: form.password,
       confirmPassword: form.confirmPassword,
     })
     if (!valid) { setErrors(errs); return }
 
     const result = await register({
       tenant_id: parseInt(form.tenantId),
-      username:  form.username,
-      email:     form.email,
-      password:  form.password,
+      username: form.username,
+      email: form.email,
+      password: form.password,
     })
 
     if (result.success) navigate('/dashboard', { replace: true })
@@ -102,10 +102,10 @@ export default function Register() {
 
         {/* ── Logo ── */}
         <div className="flex items-center justify-center gap-3 mb-10">
-          
 
-             <img src="/logo.svg" alt="TaskFlow Logo" className="w-20 h-20" />
-    
+
+          <img src="/logo.svg" alt="TaskFlow Logo" className="w-20 h-20" />
+
           <div>
             <h1 className="text-xl font-bold text-gradient-primary">
               TaskFlow
@@ -134,9 +134,9 @@ export default function Register() {
                 `}>
                   {step > s ? (
                     <svg className="w-3.5 h-3.5" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor" strokeWidth={3}>
+                      fill="none" stroke="currentColor" strokeWidth={3}>
                       <path d="M20 6L9 17l-5-5" strokeLinecap="round"
-                            strokeLinejoin="round"/>
+                        strokeLinejoin="round" />
                     </svg>
                   ) : s}
                 </div>
@@ -181,8 +181,8 @@ export default function Register() {
               <div className="flex gap-2 p-1 bg-bg-elevated
                               rounded-xl border border-border-default">
                 {[
-                  { value: 'new',  label: 'New Organization' },
-                  { value: 'join', label: 'Join Existing'    },
+                  { value: 'new', label: 'New Organization' },
+                  { value: 'join', label: 'Join Existing' },
                 ].map((opt) => (
                   <button
                     key={opt.value}
@@ -216,10 +216,10 @@ export default function Register() {
                   autoFocus
                   icon={
                     <svg className="w-4 h-4" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor" strokeWidth={2}>
+                      fill="none" stroke="currentColor" strokeWidth={2}>
                       <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5
                                a2 2 0 01-2-2z"/>
-                      <polyline points="9,22 9,12 15,12 15,22"/>
+                      <polyline points="9,22 9,12 15,12 15,22" />
                     </svg>
                   }
                 />
@@ -237,9 +237,9 @@ export default function Register() {
                   hint="Ask your organization admin for the ID"
                   icon={
                     <svg className="w-4 h-4" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor" strokeWidth={2}>
+                      fill="none" stroke="currentColor" strokeWidth={2}>
                       <rect x="2" y="7" width="20" height="14"
-                            rx="2" ry="2"/>
+                        rx="2" ry="2" />
                       <path d="M16 21V5a2 2 0 00-2-2h-4
                                a2 2 0 00-2 2v16"/>
                     </svg>
@@ -255,9 +255,9 @@ export default function Register() {
                 onClick={handleStep1}
                 iconRight={
                   <svg className="w-4 h-4" viewBox="0 0 24 24"
-                       fill="none" stroke="currentColor" strokeWidth={2}>
+                    fill="none" stroke="currentColor" strokeWidth={2}>
                     <path d="M5 12h14M12 5l7 7-7 7"
-                          strokeLinecap="round"/>
+                      strokeLinecap="round" />
                   </svg>
                 }
               >
@@ -286,16 +286,20 @@ export default function Register() {
                 name="username"
                 placeholder="johndoe"
                 value={form.username}
-                onChange={handleChange}
+                onChange={(e) => {
+                  if (e.target.value.length <= 15) {
+                    handleChange(e)
+                  }
+                }}
                 error={errors.username}
                 disabled={isProcessing}
                 autoFocus
+                hint={`${form.username.length}/15 characters`}
                 icon={
                   <svg className="w-4 h-4" viewBox="0 0 24 24"
-                       fill="none" stroke="currentColor" strokeWidth={2}>
-                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0
-                             00-4 4v2"/>
-                    <circle cx="12" cy="7" r="4"/>
+                    fill="none" stroke="currentColor" strokeWidth={2}>
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
                   </svg>
                 }
               />
@@ -311,11 +315,11 @@ export default function Register() {
                 disabled={isProcessing}
                 icon={
                   <svg className="w-4 h-4" viewBox="0 0 24 24"
-                       fill="none" stroke="currentColor" strokeWidth={2}>
+                    fill="none" stroke="currentColor" strokeWidth={2}>
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0
                              1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2
                              V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
+                    <polyline points="22,6 12,13 2,6" />
                   </svg>
                 }
               />
@@ -332,10 +336,10 @@ export default function Register() {
                   disabled={isProcessing}
                   icon={
                     <svg className="w-4 h-4" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor" strokeWidth={2}>
+                      fill="none" stroke="currentColor" strokeWidth={2}>
                       <rect x="3" y="11" width="18" height="11"
-                            rx="2" ry="2"/>
-                      <path d="M7 11V7a5 5 0 0110 0v4"/>
+                        rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0110 0v4" />
                     </svg>
                   }
                 />
@@ -350,10 +354,10 @@ export default function Register() {
                   disabled={isProcessing}
                   icon={
                     <svg className="w-4 h-4" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor" strokeWidth={2}>
+                      fill="none" stroke="currentColor" strokeWidth={2}>
                       <rect x="3" y="11" width="18" height="11"
-                            rx="2" ry="2"/>
-                      <path d="M7 11V7a5 5 0 0110 0v4"/>
+                        rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0110 0v4" />
                     </svg>
                   }
                 />

@@ -61,8 +61,8 @@ export function validateRegister(data) {
     errors.username = 'Username is required'
   } else if (data.username.length < 3) {
     errors.username = 'Username must be at least 3 characters'
-  } else if (data.username.length > 50) {
-    errors.username = 'Username must be under 50 characters'
+  } else if (data.username.length > 15) {
+    errors.username = 'Username must be 15 characters or less'
   } else if (!/^[a-zA-Z0-9_]+$/.test(data.username)) {
     errors.username = 'Username can only contain letters, numbers and underscores'
   }
