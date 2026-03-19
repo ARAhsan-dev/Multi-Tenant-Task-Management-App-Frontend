@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    border-color: #2A2A3A;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg-base text-text-primary font-sans;
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111118;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A3A;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3A3A4A;
+  }
+
+  /* Focus ring */
+  :focus-visible {
+    outline: 2px solid #6366F1;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Remove autofill yellow background */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px #1A1A24 inset;
+    -webkit-text-fill-color: #F1F5F9;
+    caret-color: #F1F5F9;
+  }
+}
+
+/* ─── Components ────────────────────────────────────── */
+@layer components {
+
+  /* Glass card effect */
+  .glass {
+    background: rgba(17, 17, 24, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(42, 42, 58, 0.8);
+  }
+
+  .glass-elevated {
+    background: rgba(26, 26, 36, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(58, 58, 74, 0.6);
+  }
+
+  /* Gradient border trick */
+  .gradient-border {
+    position: relative;
+    background: #111118;
+    border-radius: 0.75rem;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #6366F140, #2A2A3A, #6366F120);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Primary button glow */
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-hover text-white font-medium
+           px-4 py-2 rounded-xl transition-all duration-200
+           shadow-glow-sm hover:shadow-glow;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-bg-elevated text-text-secondary
+           hover:text-text-primary font-medium px-4 py-2 rounded-xl
+           transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-danger/10 hover:bg-danger/20 text-danger font-medium
+           px-4 py-2 rounded-xl transition-all duration-200
+           border border-danger/20 hover:border-danger/40;
+  }
+
+  /* Input base */
+  .input-base {
+    @apply w-full bg-bg-elevated border border-border-default
+           text-text-primary placeholder-text-muted
+           rounded-xl px-4 py-2.5 text-sm
+           focus:outline-none focus:border-primary focus:ring-1
+           focus:ring-primary/30 transition-all duration-200;
+  }
+
+  /* Kanban column */
+  .kanban-column {
+    @apply flex flex-col rounded-2xl p-3 min-h-96;
+    background: rgba(17, 17, 24, 0.6);
+    border: 1px solid #1E1E2E;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Task card */
+  .task-card {
+    @apply rounded-xl p-4 cursor-pointer
+           transition-all duration-200
+           hover:translate-y-[-2px];
+    background: #1A1A24;
+    border: 1px solid #2A2A3A;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .task-card:hover {
+    border-color: #6366F140;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(99,102,241,0.1);
+  }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #1A1A24 25%,
+      #22223A 50%,
+      #1A1A24 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 0.5rem;
+  }
+
+  /* Badge base */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5
+           rounded-full text-xs font-medium;
+  }
+
+  /* Scrollable column */
+  .column-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    padding-right: 2px;
+  }
+  .column-scroll::-webkit-scrollbar {
+    width: 3px;
+  }
+  .column-scroll::-webkit-scrollbar-thumb {
+    background: #2A2A3A;
+    border-radius: 999px;
+  }
+}
+
+/* ─── Utilities ─────────────────────────────────────── */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #F1F5F9 0%, #94A3B8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-primary {
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .drag-over {
+    background: rgba(99, 102, 241, 0.05) !important;
+    border-color: rgba(99, 102, 241, 0.3) !important;
+  }
+}
