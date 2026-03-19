@@ -56,16 +56,8 @@ export default function Sidebar({ collapsed = false }) {
         border-b border-border-subtle shrink-0
         ${collapsed ? 'justify-center px-0' : ''}
       `}>
-        <div className="w-8 h-8 rounded-xl bg-primary/20
-                        flex items-center justify-center shrink-0
-                        shadow-glow-sm">
-          <svg className="w-4 h-4 text-primary" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" strokeWidth={2}>
-            <path d="M9 11l3 3L22 4"/>
-            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5
-                     a2 2 0 012-2h11" strokeLinecap="round"/>
-          </svg>
-        </div>
+           <img src="/logo.svg" alt="TaskFlow Logo" className="w-10 h-10" />
+  
         {!collapsed && (
           <div className="min-w-0">
             <p className="text-sm font-bold text-text-primary
