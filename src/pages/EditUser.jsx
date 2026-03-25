@@ -30,11 +30,14 @@ export default function EditUser() {
 
   useEffect(() => {
     if (userData) {
+      const timer = setTimeout(() => {
       setForm({
         username: userData.username || '',
         email:    userData.email    || '',
         role:     userData.role     || 'member',
       })
+      }, 0)
+      return () => clearTimeout(timer)
     }
   }, [userData])
 

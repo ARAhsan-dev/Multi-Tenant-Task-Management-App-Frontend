@@ -5,10 +5,12 @@ import { useAuth } from '@/hooks/useAuth'
 import Avatar from '@/components/ui/Avatar'
 import Button from '@/components/ui/Button'
 import { ListRowSkeleton } from '@/components/ui/Skeleton'
+import CreateUserModal from '@/components/layout/CreateUserModal'
 
 export default function Users() {
   const { user: currentUser } = useAuth()
   const [search, setSearch] = useState('')
+  const [isCreateOpen, setIsCreateOpen] = useState(false)
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['tenant-users', currentUser?.tenant_id],
@@ -58,6 +60,16 @@ export default function Users() {
           <p className="text-xs text-text-muted mt-0.5">
             {isLoading ? '...' : `${users.length} member${users.length !== 1 ? 's' : ''} in your workspace`}
           </p>
+        </div>
+
+        <div className="flex items-center gap-3 shrink-0">
+          <Button
+            size="sm"
+            onClick={() => setIsCreateOpen(true)}
+            disabled={!currentUser || isLoading}
+          >
+            Add Member
+          </Button>
         </div>
       </div>
 
@@ -159,6 +171,12 @@ export default function Users() {
           />
         ))}
       </div>
+
+      <CreateUserModal
+        isOpen={isCreateOpen}
+        onClose={() => setIsCreateOpen(false)}
+        tenantId={currentUser?.tenant_id}
+      />
     </div>
   )
 }
