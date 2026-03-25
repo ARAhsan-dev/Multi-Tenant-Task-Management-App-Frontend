@@ -276,27 +276,36 @@ export default function Dashboard() {
           <div className="h-full overflow-y-auto">
 
             {/* List header */}
-            <div className="sticky top-0 z-10
-                flex items-center gap-4 px-4 py-2.5
-                bg-bg-surface border-b border-border-subtle
-                text-xs font-display font-semibold text-text-muted
-                uppercase tracking-widest">
-              {/* Checkbox */}
-              <div className="w-4 shrink-0" />
-              {/* Priority dot */}
-              <div className="w-4 shrink-0" />
-              {/* Title */}
-              <div className="flex-1 min-w-0">Title</div>
-              {/* Status */}
-              <div className="hidden sm:block w-28 shrink-0">Status</div>
-              {/* Priority */}
-              <div className="hidden md:block w-24 shrink-0">Priority</div>
-              {/* Due */}
-              <div className="hidden lg:block w-20 shrink-0 text-right">Due</div>
-              {/* User */}
-              <div className="w-8 shrink-0 text-center">User</div>
-              {/* Actions */}
-              <div className="w-8 shrink-0" />
+            <div className="
+  sticky top-0 z-10
+  flex items-center gap-3 px-3 py-2.5
+  bg-bg-surface border-b border-border-subtle
+  text-xs font-display font-semibold text-text-muted
+  uppercase tracking-widest
+">
+              {/* ── Selectors ── */}
+              <div className="flex items-center gap-2 shrink-0">
+                <div className="w-5 shrink-0" /> {/* Checkbox */}
+                <div className="w-2.5 shrink-0" /> {/* Priority dot */}
+              </div>
+
+              {/* ── Title ── */}
+              <div className="flex-1 min-w-0 max-w-[min(65%,18rem)]">
+                Title
+              </div>
+
+              {/* ── Metadata ── */}
+              <div className="flex items-center gap-2 shrink-0 ml-4">
+                <div className="hidden sm:block w-[4.5rem]">Status</div>
+                <div className="hidden md:block w-[4rem]">Priority</div>
+                <div className="hidden lg:block min-w-[3.25rem] text-right">Due</div>
+              </div>
+
+              {/* ── Assignee & Actions ── */}
+              <div className="flex items-center gap-2 shrink-0 ml-auto">
+                <div className="w-6 text-center">User</div>
+                <div className="w-6" />
+              </div>
             </div>
 
             {/* Loading skeletons */}

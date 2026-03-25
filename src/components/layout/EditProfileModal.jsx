@@ -7,27 +7,24 @@ import Modal from '@/components/ui/Modal'
 import Button from '@/components/ui/Button'
 import Avatar from '@/components/ui/Avatar'
 
-// ✅ Moved outside component — no stale closures
 function buildForm(user) {
   return {
     username: user?.username || '',
-    email:    user?.email    || '',
+    email: user?.email || '',
     password: '',
   }
 }
 
 export default function EditProfileModal({ isOpen, onClose }) {
   const { user, logout } = useAuth()
-  const navigate         = useNavigate()
-  const queryClient      = useQueryClient()
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
 
-  // ✅ Initialize directly from user — no useEffect needed
-  const [form,              setForm]              = useState(() => buildForm(user))
-  const [dirty,             setDirty]             = useState(false)
-  const [successMsg,        setSuccessMsg]        = useState('')
+  const [form, setForm] = useState(() => buildForm(user))
+  const [dirty, setDirty] = useState(false)
+  const [successMsg, setSuccessMsg] = useState('')
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
 
-  // ✅ Only reset when modal opens — not synchronously in effect body
   useEffect(() => {
     if (isOpen) {
       setForm(buildForm(user))
@@ -35,22 +32,22 @@ export default function EditProfileModal({ isOpen, onClose }) {
       setSuccessMsg('')
       setShowDeleteConfirm(false)
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen])
 
   const set = (field, value) => {
     if (field === 'username' && value.length > 10) return
-    setForm((p)  => ({ ...p, [field]: value }))
+    setForm((p) => ({ ...p, [field]: value }))
     setDirty(true)
     setSuccessMsg('')
   }
 
   // ── Update mutation ───────────────────────────────────
   const {
-    mutate:    updateUser,
+    mutate: updateUser,
     isPending: saving,
-    isError:   saveError,
-    error:     saveErr,
+    isError: saveError,
+    error: saveErr,
   } = useMutation({
     mutationFn: (payload) => usersAPI.update(user.id, payload),
     onSuccess: () => {
@@ -64,9 +61,9 @@ export default function EditProfileModal({ isOpen, onClose }) {
 
   // ── Delete mutation ───────────────────────────────────
   const {
-    mutate:    deleteUser,
+    mutate: deleteUser,
     isPending: deleting,
-    isError:   delError,
+    isError: delError,
   } = useMutation({
     mutationFn: () => usersAPI.delete(user.id),
     onSuccess: () => {
@@ -79,9 +76,9 @@ export default function EditProfileModal({ isOpen, onClose }) {
     e.preventDefault()
     const payload = {}
     if (form.username !== user.username) payload.username = form.username
-    if (form.email    !== user.email)    payload.email    = form.email
-    if (form.password)                   payload.password = form.password
-    if (!Object.keys(payload).length)    return
+    if (form.email !== user.email) payload.email = form.email
+    if (form.password) payload.password = form.password
+    if (!Object.keys(payload).length) return
     updateUser(payload)
   }
 
@@ -107,10 +104,10 @@ export default function EditProfileModal({ isOpen, onClose }) {
           <div className="flex items-center gap-2 px-3 py-2.5
                           rounded-xl bg-success/10 border border-success/20">
             <svg className="w-4 h-4 text-success shrink-0"
-                 viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" strokeWidth={2}>
-              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
-              <polyline points="22,4 12,14.01 9,11.01"/>
+              viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth={2}>
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+              <polyline points="22,4 12,14.01 9,11.01" />
             </svg>
             <p className="text-sm text-success">{successMsg}</p>
           </div>
@@ -146,16 +143,17 @@ export default function EditProfileModal({ isOpen, onClose }) {
 
           {/* Email */}
           <Field label="Email" htmlFor="ep-email">
-            <input
-              id="ep-email"
-              type="email"
-              value={form.email}
-              onChange={(e) => set('email', e.target.value)}
-              placeholder="user@example.com"
-              className="ep-input"
-            />
+            <div className="ep-input flex items-center gap-2 py-2.5 px-3 text-sm text-text-primary bg-bg-surface/50">
+              <svg className="w-4 h-4 text-text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              {form.email || 'No email set'}
+              <div className="ml-auto text-xs text-text-muted bg-bg-elevated/50 px-2 py-0.5 rounded-full">
+                Your Email
+              </div>
+            </div>
           </Field>
-
           {/* Password */}
           <Field label="New Password" htmlFor="ep-password">
             <input
@@ -201,12 +199,12 @@ export default function EditProfileModal({ isOpen, onClose }) {
                          hover:border-danger/20 transition-all duration-200"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24"
-                   fill="none" stroke="currentColor" strokeWidth={2}>
-                <polyline points="3,6 5,6 21,6"/>
+                fill="none" stroke="currentColor" strokeWidth={2}>
+                <polyline points="3,6 5,6 21,6" />
                 <path d="M19 6l-1 14a2 2 0 01-2 2H8
                          a2 2 0 01-2-2L5 6"/>
-                <path d="M10 11v6M14 11v6"/>
-                <path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
+                <path d="M10 11v6M14 11v6" />
+                <path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2" />
               </svg>
               Delete my account
             </button>

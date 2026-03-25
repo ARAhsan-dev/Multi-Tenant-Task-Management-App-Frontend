@@ -11,26 +11,26 @@ import { formatDate } from '@/utils/dates'
 import { useAuth } from '@/hooks/useAuth'
 
 const EMPTY_FORM = {
-  title:       '',
+  title: '',
   description: '',
-  priority:    'medium',
-  status:      'todo',
-  due_date:    '',
+  priority: 'medium',
+  status: 'todo',
+  due_date: '',
   assignee_id: '',
-  labels:      [],
+  labels: [],
   attachments: [],
 }
 
 function buildForm(task, mode, user) {
   if (task && (mode === 'edit' || mode === 'view')) {
     return {
-      title:       task.title       || '',
+      title: task.title || '',
       description: task.description || '',
-      priority:    task.priority    || 'medium',
-      status:      task.status      || 'todo',
-      due_date:    task.due_date    || '',
+      priority: task.priority || 'medium',
+      status: task.status || 'todo',
+      due_date: task.due_date ? task.due_date.split('T')[0] : '',
       assignee_id: task.assignee_id ? String(task.assignee_id) : '',
-      labels:      task.labels      || [],
+      labels: task.labels || [],
       attachments: task.attachments || [],
     }
   }
@@ -43,20 +43,20 @@ function buildForm(task, mode, user) {
 export default function TaskModal({
   isOpen,
   onClose,
-  task   = null,
-  users  = [],
-  mode   = 'create',
+  task = null,
+  users = [],
+  mode = 'create',
 }) {
-  const { user }                              = useAuth()
+  const { user } = useAuth()
   const { mutate: createTask, isPending: creating } = useCreateTask()
   const { mutate: updateTask, isPending: updating } = useUpdateTask()
 
-  const [form,       setForm]       = useState(() => buildForm(task, mode, user))
-  const [errors,     setErrors]     = useState({})
+  const [form, setForm] = useState(() => buildForm(task, mode, user))
+  const [errors, setErrors] = useState({})
   const [labelInput, setLabelInput] = useState('')
-  const [viewMode,   setViewMode]   = useState(mode)
+  const [viewMode, setViewMode] = useState(mode)
 
-  const isView    = viewMode === 'view'
+  const isView = viewMode === 'view'
   const isEditing = viewMode === 'edit' || viewMode === 'create'
   const isLoading = creating || updating
 
@@ -68,13 +68,25 @@ export default function TaskModal({
       setViewMode(mode)
       setLabelInput('')
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen])
 
   // ── Handlers ─────────────────────────────────────────
   const handleChange = (field, value) => {
+    if (field === 'due_date' && value) {
+      if (typeof value === 'string') {
+        value = value.split('T')[0]
+      } else {
+        // if Date object
+        value = new Date(value).toISOString().split('T')[0]
+      }
+    }
+
     setForm((p) => ({ ...p, [field]: value }))
-    if (errors[field]) setErrors((p) => ({ ...p, [field]: '' }))
+
+    if (errors[field]) {
+      setErrors((p) => ({ ...p, [field]: '' }))
+    }
   }
 
   const addLabel = () => {
@@ -92,8 +104,11 @@ export default function TaskModal({
   const handleSubmit = () => {
     const payload = {
       ...form,
+      due_date: form.due_date
+        ? form.due_date.split('T')[0]
+        : null,
       assignee_id: parseInt(form.assignee_id),
-      labels:      form.labels.length      > 0 ? form.labels      : null,
+      labels: form.labels.length > 0 ? form.labels : null,
       attachments: form.attachments.length > 0 ? form.attachments : null,
     }
 
@@ -146,7 +161,7 @@ export default function TaskModal({
                 {task.title}
               </h3>
               <div className="flex flex-wrap items-center gap-2">
-                <StatusBadge   status={task.status}   />
+                <StatusBadge status={task.status} />
                 <PriorityBadge priority={task.priority} />
               </div>
             </div>
@@ -255,8 +270,8 @@ export default function TaskModal({
                       `}
                       style={form.priority === opt.value ? {
                         backgroundColor: opt.color + '20',
-                        color:           opt.color,
-                        borderColor:     opt.color + '60',
+                        color: opt.color,
+                        borderColor: opt.color + '60',
                       } : {}}
                     >
                       {opt.label}
@@ -289,9 +304,9 @@ export default function TaskModal({
                                      -translate-y-1/2 pointer-events-none
                                      text-text-muted">
                       <svg className="w-3.5 h-3.5" viewBox="0 0 24 24"
-                           fill="none" stroke="currentColor"
-                           strokeWidth={2.5}>
-                        <path d="m6 9 6 6 6-6" strokeLinecap="round"/>
+                        fill="none" stroke="currentColor"
+                        strokeWidth={2.5}>
+                        <path d="m6 9 6 6 6-6" strokeLinecap="round" />
                       </svg>
                     </span>
                   </div>
@@ -329,8 +344,8 @@ export default function TaskModal({
                                    -translate-y-1/2 pointer-events-none
                                    text-text-muted">
                     <svg className="w-3.5 h-3.5" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor" strokeWidth={2.5}>
-                      <path d="m6 9 6 6 6-6" strokeLinecap="round"/>
+                      fill="none" stroke="currentColor" strokeWidth={2.5}>
+                      <path d="m6 9 6 6 6-6" strokeLinecap="round" />
                     </svg>
                   </span>
                 </div>
@@ -347,6 +362,7 @@ export default function TaskModal({
                 value={form.due_date}
                 onChange={(v) => handleChange('due_date', v)}
                 error={errors.due_date}
+                showTime={false}
               />
             </div>
 
@@ -449,8 +465,8 @@ function LabelChip({ label, onRemove }) {
                      hover:bg-primary/20 transition-colors"
         >
           <svg className="w-2.5 h-2.5" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" strokeWidth={3}>
-            <path d="M18 6 6 18M6 6l12 12" strokeLinecap="round"/>
+            fill="none" stroke="currentColor" strokeWidth={3}>
+            <path d="M18 6 6 18M6 6l12 12" strokeLinecap="round" />
           </svg>
         </button>
       )}

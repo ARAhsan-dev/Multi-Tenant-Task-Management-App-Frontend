@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import { toInputDateTime } from '@/utils/dates'
+import { toInputDate, fromInputDate } from '@/utils/dates'
 
 const DatePicker = forwardRef(({
   label,
@@ -19,13 +19,10 @@ const DatePicker = forwardRef(({
       )}
       <input
         ref={ref}
-        type="datetime-local"
-        value={value ? toInputDateTime(value) : ''}
-        min={min || toInputDateTime(new Date().toISOString())}
-        onChange={(e) => onChange(e.target.value
-          ? new Date(e.target.value).toISOString()
-          : null
-        )}
+        type="date"
+        value={value ? toInputDate(value) : ''}
+        min={min || toInputDate(new Date().toISOString())}
+        onChange={(e) => onChange(fromInputDate(e.target.value))}
         className={`
           input-base
           [color-scheme:dark]

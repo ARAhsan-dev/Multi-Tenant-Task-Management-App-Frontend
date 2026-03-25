@@ -19,101 +19,102 @@ const TaskRow = memo(function TaskRow({
     <div
       onClick={() => onOpen(task)}
       className={`
-        group flex items-center gap-4 px-4 py-3
-        border-b border-border-subtle cursor-pointer
-        transition-colors duration-150
+        group flex items-center gap-3 px-3 py-3.5
+        border-b border-border-subtle/50 hover:border-border-subtle
+        cursor-pointer transition-all duration-200
         ${selected
-          ? 'bg-primary/5 border-l-2 border-l-primary'
-          : 'hover:bg-bg-elevated'
+          ? 'bg-primary/5 border-primary/20 shadow-sm ring-1 ring-primary/20'
+          : 'hover:bg-bg-elevated/50 hover:shadow-sm'
         }
       `}
     >
-      {/* ── Checkbox ── */}
-      <div
-        className="w-4 shrink-0"
-        onClick={(e) => {
-          e.stopPropagation()
-          onToggleSelect?.(task.id)
-        }}
-      >
-        <div className={`
-          w-4 h-4 rounded border-2 flex items-center
-          justify-center transition-all duration-150 cursor-pointer
-          ${selected
-            ? 'bg-primary border-primary'
-            : 'border-border-strong hover:border-primary/50'
-          }
-        `}>
+      {/* ── Selectors ── */}
+      <div className="flex items-center gap-2 shrink-0">
+        {/* Checkbox */}
+        <div
+          className="w-5 h-5 rounded-lg border-2 flex items-center justify-center
+                     transition-all duration-200 cursor-pointer
+                     shrink-0
+                     ${selected
+                       ? 'bg-primary border-primary shadow-md'
+                       : 'border-border-subtle hover:border-primary/60 hover:shadow-sm'
+                     }"
+          onClick={(e) => {
+            e.stopPropagation()
+            onToggleSelect?.(task.id)
+          }}
+        >
           {selected && (
-            <svg className="w-2.5 h-2.5 text-white"
-                 viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" strokeWidth={3}>
-              <path d="M20 6L9 17l-5-5"
-                    strokeLinecap="round" strokeLinejoin="round"/>
+            <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+              <path d="m20 6-8.11 7L9 10l-5 5"/>
             </svg>
           )}
         </div>
+
+        {/* Priority Indicator */}
+        <div className="w-2.5 h-2.5 rounded-full shadow-sm shrink-0" 
+             style={{
+               backgroundColor:
+                 task.priority === 'high'   ? '#EF4444' :
+                 task.priority === 'medium' ? '#F59E0B' : '#10B981'
+             }} />
       </div>
 
-      {/* ── Priority dot ── */}
-      <div className="w-4 shrink-0 flex items-center justify-center">
-        <span
-          className="w-2 h-2 rounded-full shrink-0"
-          style={{
-            backgroundColor:
-              task.priority === 'high'   ? '#A63D2F' :
-              task.priority === 'medium' ? '#C9933A' : '#5C8A4A'
-          }}
-        />
-      </div>
-
-      {/* ── Title ── */}
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-text-primary truncate">
-          <HighlightText text={task.title} query={searchQuery} />
-        </p>
+      {/* ── Content ── */}
+      <div className="flex-1 min-w-0 max-w-[min(65%,18rem)]">
+        <div className="truncate">
+          <p className="text-sm font-semibold text-text-primary leading-tight truncate">
+            <HighlightText text={task.title} query={searchQuery} />
+          </p>
+        </div>
         {task.description && (
-          <p className="text-xs text-text-muted truncate mt-0.5">
-            <HighlightText
-              text={truncate(task.description, 80)}
-              query={searchQuery}
-            />
+          <p className="text-xs text-text-muted leading-tight truncate mt-1 max-h-5 overflow-hidden">
+            <HighlightText text={truncate(task.description, 65)} query={searchQuery} />
           </p>
         )}
       </div>
 
-      {/* ── Status ── */}
-      <div className="hidden sm:block w-28 shrink-0">
-        <StatusBadge status={task.status} size="sm" />
+      {/* ── Metadata ── */}
+      <div className="flex items-center gap-2 shrink-0 ml-4">
+        {/* Status */}
+        <div className="hidden sm:block">
+          <StatusBadge status={task.status} size="xs" />
+        </div>
+
+        {/* Priority Badge */}
+        <div className="hidden md:block">
+          <PriorityBadge priority={task.priority} size="xs" />
+        </div>
+
+        {/* Due Date */}
+        <div className="hidden lg:block min-w-[3.25rem] text-right">
+          <span className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${dueDateColor} whitespace-nowrap`}>
+            {formatDateShort(task.due_date)}
+          </span>
+        </div>
       </div>
 
-      {/* ── Priority ── */}
-      <div className="hidden md:block w-24 shrink-0">
-        <PriorityBadge priority={task.priority} size="sm" />
-      </div>
-
-      {/* ── Due date ── */}
-      <div className="hidden lg:block w-20 shrink-0 text-right">
-        <span className={`text-xs font-medium ${dueDateColor}`}>
-          {formatDateShort(task.due_date)}
-        </span>
-      </div>
-
-      {/* ── Assignee ── */}
-      <div className="w-8 shrink-0 flex justify-center">
+      {/* ── Assignee & Actions ── */}
+      <div className="flex items-center gap-2 shrink-0 ml-auto">
+        {/* Assignee */}
         {task.assignee && (
-          <Avatar
+          <Avatar 
             username={task.assignee.username}
-            size="sm"
+            size="xs" 
             showTooltip
+            className="ring-1 ring-bg-surface/50 shadow-sm"
           />
         )}
-      </div>
-
-      {/* ── Actions ── */}
-      <div className="w-8 shrink-0 opacity-0 group-hover:opacity-100
-                      transition-opacity">
-        <QuickActions task={task} onEdit={() => onEdit(task)} />
+        
+        {/* Quick Actions - Always visible */}
+        <div className="opacity-60 group-hover:opacity-100 transition-all duration-200 flex-shrink-0">
+          <QuickActions 
+            task={task} 
+            onEdit={() => onEdit(task)}
+            size="xs"
+          />
+        </div>
       </div>
     </div>
   )
@@ -123,18 +124,19 @@ function HighlightText({ text, query }) {
   if (!query) return <>{text}</>
   const parts = highlightMatch(text, query)
   return (
-    <>
+    <span className="inline">
       {parts.map((part, i) =>
         part.highlight ? (
-          <mark key={i} className="bg-primary/30 text-primary
-                                   rounded px-0.5 not-italic">
+          <mark key={i} 
+                className="bg-primary/20 text-primary font-semibold
+                           rounded-[3px] px-1 leading-none not-italic shadow-sm">
             {part.text}
           </mark>
         ) : (
           <span key={i}>{part.text}</span>
         )
       )}
-    </>
+    </span>
   )
 }
 

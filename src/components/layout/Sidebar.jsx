@@ -65,17 +65,17 @@ export default function Sidebar({ collapsed = false }) {
     <>
       <aside
         className={`
-        flex flex-col h-full
-        border-r border-border-subtle
-        bg-bg-surface transition-all duration-300
-        ${collapsed ? 'w-16' : 'w-60'}
-      `}
+          flex flex-col h-full
+          border-r border-border-subtle
+          bg-bg-surface transition-all duration-300
+          ${collapsed ? 'w-16' : 'w-60'}
+        `}
       >
         {/* ── Logo ── */}
         <div className={`
-        flex items-center gap-3 px-4 py-5
-        ${collapsed ? 'justify-center px-0' : ''}
-      `}>
+          flex items-center gap-3 px-4 py-5
+          ${collapsed ? 'justify-center px-0' : ''}
+        `}>
           <img src="/logo.svg" alt="TaskFlow Logo" className="w-10 h-10" />
 
           {!collapsed && (
@@ -104,15 +104,15 @@ export default function Sidebar({ collapsed = false }) {
               <NavLink
                 to={item.to}
                 className={({ isActive }) => `
-          flex items-center gap-3 px-3 py-2.5
-          rounded-xl text-sm font-medium
-          transition-all duration-200 w-full
-          ${collapsed ? 'justify-center' : ''}
-          ${isActive
+                  flex items-center gap-3 px-3 py-2.5
+                  rounded-xl text-sm font-medium
+                  transition-all duration-200 w-full
+                  ${collapsed ? 'justify-center' : ''}
+                  ${isActive
                     ? 'bg-primary/15 text-primary shadow-glow-sm border border-primary/20'
                     : 'text-text-muted hover:text-text-primary hover:bg-bg-elevated'
                   }
-        `}
+                `}
               >
                 <span className="shrink-0">{item.icon}</span>
                 {!collapsed && <span>{item.label}</span>}
@@ -122,23 +122,23 @@ export default function Sidebar({ collapsed = false }) {
         </nav>
 
         {/* ── User ── */}
-        <div className={`
-        px-2 py-4 
-      `}>
+        <div className="px-2 py-4">
+          {/* Profile section - clickable for edit */}
           <Tooltip content={collapsed ? user?.username : 'Edit profile'} position="right">
             <div
               onClick={() => setEditOpen(true)}
               className={`
-            flex items-center gap-3 px-2 py-2
-            rounded-xl hover:bg-bg-elevated
-            transition-colors cursor-pointer group
-            ${collapsed ? 'justify-center' : ''}
-          `}>
+                flex items-center gap-3 px-2 py-2 mb-2
+                rounded-xl hover:bg-bg-elevated
+                transition-colors cursor-pointer group
+                ${collapsed ? 'justify-center' : ''}
+              `}
+            >
               <Avatar username={user?.username} size="sm" />
               {!collapsed && (
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-display font-semibold
-              text-text-primary truncate tracking-wide">
+                    text-text-primary truncate tracking-wide">
                     {truncateUsername(user?.username)}
                   </p>
                   <p className="text-xs text-text-muted truncate">
@@ -146,34 +146,39 @@ export default function Sidebar({ collapsed = false }) {
                   </p>
                 </div>
               )}
-              {!collapsed && (
-                <button
-                  onClick={handleLogout}
-                  className="opacity-0 group-hover:opacity-100
-                           p-1 rounded-lg text-text-muted
-                           hover:text-danger hover:bg-danger/10
-                           transition-all duration-200"
-                  title="Logout"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" strokeWidth={2}>
-                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
-                    <polyline points="16,17 21,12 16,7" />
-                    <line x1="21" y1="12" x2="9" y2="12" />
-                  </svg>
-                </button>
-              )}
             </div>
           </Tooltip>
 
+          {/* Logout button - always visible when expanded */}
+          {!collapsed && (
+            <Tooltip content="Logout" position="right">
+              <button
+                onClick={handleLogout}
+                className="w-full flex items-center gap-3 px-3 py-2.5
+                          rounded-xl text-sm font-medium text-text-muted
+                          hover:text-danger hover:bg-danger/10
+                          transition-all duration-200"
+              >
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" strokeWidth={2}>
+                  <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                  <polyline points="16,17 21,12 16,7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Logout
+              </button>
+            </Tooltip>
+          )}
+
+          {/* Collapsed logout button */}
           {collapsed && (
             <Tooltip content="Logout" position="right">
               <button
                 onClick={handleLogout}
                 className="w-full flex justify-center p-2 mt-1
-                         rounded-xl text-text-muted
-                         hover:text-danger hover:bg-danger/10
-                         transition-colors"
+                          rounded-xl text-text-muted
+                          hover:text-danger hover:bg-danger/10
+                          transition-colors"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24"
                   fill="none" stroke="currentColor" strokeWidth={2}>

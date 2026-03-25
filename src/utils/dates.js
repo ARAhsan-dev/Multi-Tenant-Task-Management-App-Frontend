@@ -2,6 +2,10 @@ import { format, formatDistanceToNow, isBefore,
          isToday, addDays, parseISO, differenceInDays } from 'date-fns'
 import { DUE_DATE_STATUS } from '@/constants'
 
+/** --------------------------
+ * Display Formatting
+ * -------------------------- */
+
 /**
  * Format a date string for display
  * e.g. "Dec 31, 2025"
@@ -40,6 +44,10 @@ export function formatRelative(dateStr) {
     return '—'
   }
 }
+
+/** --------------------------
+ * Due Date Status
+ * -------------------------- */
 
 /**
  * Get due date status for color coding
@@ -84,23 +92,31 @@ export function daysUntilDue(dateStr) {
   }
 }
 
+/** --------------------------
+ * Input Conversion (Date Only)
+ * -------------------------- */
+
 /**
- * Format for datetime-local input
- * e.g. "2025-12-31T00:00"
+ * Format ISO string for input[type=date]
+ * e.g. "2025-12-31"
  */
-export function toInputDateTime(dateStr) {
+export function toInputDate(dateStr) {
   if (!dateStr) return ''
   try {
-    return format(parseISO(dateStr), "yyyy-MM-dd'T'HH:mm")
+    const date = parseISO(dateStr)
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
   } catch {
     return ''
   }
 }
 
 /**
- * ISO string from datetime-local input value
+ * Convert input[type=date] value back to ISO string
  */
-export function fromInputDateTime(value) {
+export function fromInputDate(value) {
   if (!value) return null
   try {
     return new Date(value).toISOString()
