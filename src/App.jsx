@@ -6,6 +6,8 @@ import Register from '@/pages/Register'
 import Dashboard from '@/pages/Dashboard'
 import Spinner from '@/components/ui/Spinner'
 import Trash from '@/pages/Trash'
+import Users from '@/pages/Users'
+import EditUser from '@/pages/EditUser'
 
 // ── Protected route wrapper ───────────────────────────
 function ProtectedRoute({ children }) {
@@ -92,6 +94,8 @@ export default function App() {
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="trash"     element={<Trash />} />
+        <Route path="users"     element={<Users />} />
+        <Route path="users/:id/edit" element={<EditUser />} />
       </Route>
 
       {/* ── Catch all ── */}

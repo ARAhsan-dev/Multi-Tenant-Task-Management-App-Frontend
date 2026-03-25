@@ -4,11 +4,13 @@ import { useAuth } from '@/hooks/useAuth'
 import { validateRegister } from '@/utils/validators'
 import Input from '@/components/ui/Input'
 import Button from '@/components/ui/Button'
+import { useToast } from '@/hooks/useToast'
 
 export default function Register() {
   const { register, createTenant, isAuthenticated, loading } = useAuth()
   const navigate = useNavigate()
 
+  const toast = useToast()
   const [step, setStep] = useState(1) // 1 = org, 2 = account
   const [mode, setMode] = useState('new') // 'new' | 'join'
   const [form, setForm] = useState({
@@ -71,8 +73,14 @@ export default function Register() {
       password: form.password,
     })
 
-    if (result.success) navigate('/dashboard', { replace: true })
-    else setApiErr(result.error)
+    if (result.success){
+      toast.success('Welcome to TaskFlow!')
+      navigate('/dashboard', { replace: true })
+    }
+    else {
+      toast.error(result.error)
+      setApiErr(result.error)
+    }
   }
 
   const isProcessing = loading || stepLoading

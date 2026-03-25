@@ -1,9 +1,8 @@
-import { createContext, useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { jwtDecode } from 'jwt-decode'
 import { authAPI, usersAPI, tenantsAPI } from '@/api'
 import { STORAGE_KEYS } from '@/constants'
-
-export const AuthContext = createContext(null)
+import { AuthContext } from '@/context/AuthContextDef'
 
 export function AuthProvider({ children }) {
   const [user,    setUser]    = useState(null)

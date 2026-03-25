@@ -2,6 +2,7 @@ import { useQuery, useMutation, useInfiniteQuery,
          useQueryClient } from '@tanstack/react-query'
 import { tasksAPI } from '@/api'
 import { QUERY_KEYS, DEFAULT_PAGE_LIMIT } from '@/constants'
+import { useToast } from '@/hooks/useToast'
 
 // ─── Fetch paginated tasks ────────────────────────────
 export function useTasks(params = {}) {
@@ -41,10 +42,15 @@ export function useTask(taskId) {
 // ─── Create task ──────────────────────────────────────
 export function useCreateTask() {
   const qc = useQueryClient()
+  const toast = useToast()
   return useMutation({
     mutationFn: (payload) => tasksAPI.create(payload).then((r) => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: [QUERY_KEYS.tasks] })
+      toast.success('Task created successfully!')
+    },
+    onError: (err) => {
+      toast.error(err.cleanMessage || 'Failed to create task')  
     },
   })
 }
@@ -52,6 +58,7 @@ export function useCreateTask() {
 // ─── Update task with optimistic update ───────────────
 export function useUpdateTask() {
   const qc = useQueryClient()
+  const toast = useToast()
   return useMutation({
     mutationFn: ({ taskId, payload }) =>
       tasksAPI.update(taskId, payload).then((r) => r.data),
@@ -81,6 +88,10 @@ export function useUpdateTask() {
           qc.setQueryData(queryKey, data)
         })
       }
+      toast.error('Failed to update task')
+    },
+    onSuccess: () => {
+      toast.success('Task updated!') 
     },
 
     onSettled: () => {
@@ -92,10 +103,15 @@ export function useUpdateTask() {
 // ─── Delete task ──────────────────────────────────────
 export function useDeleteTask() {
   const qc = useQueryClient()
+  const toast = useToast()
   return useMutation({
     mutationFn: (taskId) => tasksAPI.delete(taskId),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: [QUERY_KEYS.tasks] })
+      toast.success('Task moved to trash')
+    },
+    onError: () => {
+      toast.error('Failed to delete task') 
     },
   })
 }
@@ -103,10 +119,15 @@ export function useDeleteTask() {
 // ─── Restore task ─────────────────────────────────────
 export function useRestoreTask() {
   const qc = useQueryClient()
+   const toast = useToast()
   return useMutation({
     mutationFn: (taskId) => tasksAPI.restore(taskId).then((r) => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: [QUERY_KEYS.tasks] })
+      toast.success('Task restored successfully!')
+    },
+    onError: () => {
+      toast.error('Failed to restore task') 
     },
   })
 }
@@ -123,10 +144,15 @@ export function useDeletedTasks() {
 // ─── Bulk create ──────────────────────────────────────
 export function useBulkCreateTasks() {
   const qc = useQueryClient()
+  const toast = useToast()
   return useMutation({
     mutationFn: (tasks) => tasksAPI.createBulk(tasks).then((r) => r.data),
-    onSuccess: () => {
+    onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: [QUERY_KEYS.tasks] })
+      toast.success(`${data.length} tasks created!`)
+    },
+    onError: (err) => {
+      toast.error(err.cleanMessage || 'Bulk create failed')
     },
   })
 }
@@ -134,10 +160,15 @@ export function useBulkCreateTasks() {
 // ─── Bulk update ──────────────────────────────────────
 export function useBulkUpdateTasks() {
   const qc = useQueryClient()
+  const toast = useToast()
   return useMutation({
     mutationFn: (updates) => tasksAPI.updateBulk(updates).then((r) => r.data),
-    onSuccess: () => {
+    onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: [QUERY_KEYS.tasks] })
+      toast.success(`${data.length} tasks updated!`)
+    },
+    onError: (err) => {
+      toast.error(err.cleanMessage || 'Bulk update failed')
     },
   })
 }

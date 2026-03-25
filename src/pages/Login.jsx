@@ -4,6 +4,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { validateLogin } from '@/utils/validators'
 import Input from '@/components/ui/Input'
 import Button from '@/components/ui/Button'
+import { useToast } from '@/hooks/useToast' 
 
 export default function Login() {
   const { login, isAuthenticated, loading } = useAuth()
@@ -11,6 +12,7 @@ export default function Login() {
   const [form, setForm] = useState({ username: '', password: '' })
   const [errors, setErrors] = useState({})
   const [apiErr, setApiErr] = useState('')
+  const toast    = useToast()
 
   useEffect(() => {
     if (isAuthenticated) navigate('/dashboard', { replace: true })
@@ -27,8 +29,14 @@ export default function Login() {
     const { valid, errors: errs } = validateLogin(form)
     if (!valid) { setErrors(errs); return }
     const result = await login(form.username, form.password)
-    if (result.success) navigate('/dashboard', { replace: true })
-    else setApiErr(result.error)
+    if (result.success) {
+      toast.success('Welcome back!')
+      navigate('/dashboard', { replace: true })
+    }
+    else{
+      toast.error(result.error)
+      setApiErr(result.error)
+    }
   }
 
   // Keyboard — Enter submits
